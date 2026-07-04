@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A-Level Computer Science: Subroutines (Functions & Procedures)</title>
+    <style>
+        /* Base Accessibility Styles optimized for ND Students */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333333;
+            max-width: 1150px;
+            margin: auto;
+            padding: 20px;
+            background-color: #fcfcfc;
+            letter-spacing: 0.02em;
+        }
+
+        /* Large Clear Headers */
+        header {
+            border-bottom: 4px solid #007BA6;
+            padding-bottom: 20px;
+            margin-bottom: 35px;
+        }
+
+        h1 {
+            color: #007BA6;
+            font-size: 2.2em;
+            margin-bottom: 10px;
+        }
+
+        h2, h3 {
+            color: #007BA6;
+            margin-top: 0;
+        }
+
+        /* Structural Layout */
+        .main-container {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: flex-start;
+            gap: 25px;
+        }
+
+        /* Sticky Progress Sidebar */
+        .sidebar {
+            flex: 1;
+            min-width: 260px;
+            max-width: 290px;
+            position: sticky;
+            top: 20px;
+        }
+
+        .tracker-card {
+            border: 2px solid #007BA6;
+            border-radius: 8px;
+            overflow: hidden;
+            background: white;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+
+        .tracker-header {
+            background-color: #007BA6;
+            color: white;
+            padding: 14px;
+            text-align: center;
+            font-weight: bold;
+            font-size: 1.1em;
+            letter-spacing: 0.05em;
+        }
+
+        .tracker-link {
+            color: #0056B3;
+            display: block;
+            padding: 14px;
+            border-bottom: 1px solid #e0e0e0;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background 0.2s ease;
+        }
+
+        .tracker-link:hover {
+            background-color: #f0f7fa;
+        }
+
+        /* Content Modules */
+        .content-area {
+            flex: 3;
+            min-width: 320px;
+        }
+
+        .topic-card {
+            margin-bottom: 50px;
+            scroll-margin-top: 20px;
+            border: 1px solid #dddddd;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+            overflow: hidden;
+        }
+
+        .topic-header {
+            background: #007BA6;
+            color: white;
+            padding: 15px 20px;
+            font-weight: bold;
+            font-size: 1.3em;
+        }
+
+        .topic-body {
+            padding: 25px;
+            background: white;
+        }
+
+        /* Instruction text styling */
+        .instruction-banner {
+            color: #00796B;
+            font-weight: bold;
+            font-size: 1.05em;
+            background-color: #e0f2f1;
+            padding: 12px 18px;
+            border-left: 5px solid #00796B;
+            border-radius: 4px;
+            margin-bottom: 20px;
+        }
+
+        .inline-instruction {
+            color: #00796B;
+            font-weight: bold;
+        }
+
+        /* Keyword Highlights */
+        .keyword {
+            color: #C62828;
+            font-weight: bold;
+        }
+
+        /* Hyperlink styling */
+        a.external-link {
+            color: #0056B3;
+            text-decoration: underline;
+            font-weight: bold;
+        }
+
+        a.external-link:hover {
+            color: #003b80;
+        }
+
+        /* Media / Video Containers */
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%; /* 16:9 aspect ratio */
+            height: 0;
+            overflow: hidden;
+            max-width: 100%;
+            background: #000;
+            border-radius: 6px;
+            margin-bottom: 20px;
+        }
+
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        /* Code Block formatting */
+        pre {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 6px;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 0.95em;
+            border-left: 5px solid #00796B;
+            overflow-x: auto;
+        }
+
+        code {
+            font-family: 'Courier New', Courier, monospace;
+            background: #f1f1f1;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+
+        /* Sandbox Workspace Elements */
+        .sandbox-panel {
+            margin-top: 30px;
+            background: #fdfdfd;
+            border: 2px dashed #007BA6;
+            padding: 20px;
+            border-radius: 8px;
+        }
+
+        .sandbox-title {
+            color: #007BA6;
+            font-size: 1.15em;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+
+        .code-editor {
+            width: 100%;
+            font-family: 'Consolas', 'Courier New', monospace;
+            font-size: 14px;
+            background: #1e1e1e;
+            color: #d4d4d4;
+            padding: 15px;
+            border-radius: 6px;
+            box-sizing: border-box;
+            outline: none;
+            resize: vertical;
+            line-height: 1.5;
+        }
+
+        .action-bar {
+            text-align: right;
+            margin-top: 12px;
+        }
+
+        .verify-btn {
+            background: #00796B;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            font-weight: bold;
+            font-size: 1em;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .verify-btn:hover {
+            background: #005b50;
+        }
+
+        /* Feedback Panels */
+        .feedback-box {
+            margin-top: 15px;
+            font-size: 1em;
+            padding: 15px;
+            border-radius: 6px;
+            display: none;
+            line-height: 1.5;
+        }
+
+        /* Exam Component Blocks */
+        .exam-question-box {
+            background-color: #fffaf0;
+            border: 2px solid #C62828;
+            border-radius: 6px;
+            padding: 20px;
+            margin-top: 20px;
+        }
+
+        .exam-badge {
+            background: #C62828;
+            color: white;
+            padding: 4px 10px;
+            font-size: 0.85em;
+            font-weight: bold;
+            border-radius: 4px;
+            text-transform: uppercase;
+            display: inline-block;
+            margin-bottom: 10px;
+        }
+
+        .text-input-accent {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #777;
+            border-radius: 4px;
+            font-size: 1em;
+            font-family: inherit;
+            box-sizing: border-box;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Computational Methods: Subroutines in Python 3</h1>
+    <div class="instruction-banner">
+        Instruction: Read the clear conceptual comparisons below, complete the interactive code sandbox challenges, and test your exam knowledge using the contextual practice section.
+    </div>
+</header>
+
+<div class="main-container">
+    
+    <div class="sidebar" aria-label="Progress Tracker">
+        <div class="tracker-card">
+            <div class="tracker-header">Module Framework</div>
+            <a href="#video-anchor" class="tracker-link">1. Explanatory Video Lecture</a>
+            <a href="#concepts-anchor" class="tracker-link">2. Core Architectural Concepts</a>
+            <a href="#challenge1-anchor" class="tracker-link">3. Sandbox Challenge 1 (Procedure)</a>
+            <a href="#challenge2-anchor" class="tracker-link">4. Sandbox Challenge 2 (Function)</a>
+            <a href="#exam-anchor" class="tracker-link">5. Edexcel Exam Practice</a>
+            <a href="#reading-anchor" class="tracker-link">6. Further Reading Resources</a>
+        </div>
+    </div>
+
+    <div class="content-area">
+
+        <div id="video-anchor" class="topic-card">
+            <div class="topic-header">1. Video Tutorial Integration</div>
+            <div class="topic-body">
+                <p><span class="inline-instruction">Instruction:</span> Watch this concise layout analysis outlining how parameters, variables, and scopes function inside structured code routines.</p>
+                
+                <div class="video-container">
+                    <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="Subroutines Explanation Video" allowfullscreen></iframe>
+                </div>
+            </div>
+        </div>
+
+        <div id="concepts-anchor" class="topic-card">
+            <div class="topic-header">2. Core Explanations: Functions vs Procedures</div>
+            <div class="topic-body">
+                <p>A <span class="keyword">subroutine</span> is a self-contained block of program code that performs a specific, isolated task. Instead of repeating identical structures across your codebase, you write the logic once and call it whenever required.</p>
+                
+                <h3>The Subroutine Dichotomy</h3>
+                <p>According to the Edexcel specifications, subroutines fall into two distinct structural classifications:</p>
+                <ul>
+                    <li><strong>Procedures:</strong> Subroutines that execute a specific sequence of operations to change a state or display an output. They do <strong>not</strong> send data back to the primary line of code that called them.</li>
+                    <li><strong>Functions:</strong> Subroutines that process a sequence of operations and explicitly <span class="keyword">return</span> a value back to the calling statement.</li>
+                </ul>
+
+                <h3>Variables: Parameters vs Arguments</h3>
+                <p>When studying code interaction interfaces, ensure you understand the difference between these terms:</p>
+                <p>A <span class="keyword">parameter</span> is the variable configuration name specified within the subroutine's definition line. An <span class="keyword">argument</span> is the actual, concrete data value pushed into that placeholder when you run the code block.</p>
+
+<pre># Subroutine Definition
+# 'base' and 'height' are PARAMETERS
+def calculate_triangle_area(base, height):
+    area = 0.5 * base * height
+    return area
+
+# Main Program Sequence
+# 10 and 5 are ARGUMENTS passed into the function
+result = calculate_triangle_area(10, 5)
+print(result)</pre>
+            </div>
+        </div>
+
+        <div id="challenge1-anchor" class="topic-card">
+            <div class="topic-header">3. Practical Activity: Programming a Procedure</div>
+            <div class="topic-body">
+                <p>Let's work with code structure modification. Remember that a procedure prints or displays output, but does not use a return line.</p>
+                
+                <div class="sandbox-panel">
+                    <div class="sandbox-title">🛠️ Challenge 1: Modular Welcome Banner</div>
+                    <p><span class="inline-instruction">Instruction:</span> Complete the procedure named <code style="color: #C62828;">display_welcome_banner</code>. It must accept one parameter named <code style="color: #C62828;">user_name</code>. Inside the block, compile code that prints out a greeting matching this exact phrasing: <code style="font-family: monospace;">"System Online: Welcome back, "</code> followed immediately by the text contained within the parameter.</p>
+                    
+                    <textarea id="editor1" class="code-editor" rows="7">
+# Define your procedure structure below
+def display_welcome_banner(user_name):
+    # Write your print command code block line directly here
+    </textarea>
+                    
+                    <div class="action-bar">
+                        <button onclick="checkChallenge1()" class="verify-btn">Verify Structure 1</button>
+                    </div>
+                    <div id="fb1" class="feedback-box"></div>
+                </div>
+            </div>
+        </div>
+
+        <div id="challenge2-anchor" class="topic-card">
+            <div class="topic-header">4. Practical Activity: Designing a Function</div>
+            <div class="topic-body">
+                <p>Functions require an intentional algorithm calculation framework alongside an evaluation structure that hands a data type back to the main program scope using the <code class="keyword">return</code> keyword.</p>
+                
+                <div class="sandbox-panel">
+                    <div class="sandbox-title">🛠️ Challenge 2: Network Packet Validation</div>
+                    <p><span class="inline-instruction">Instruction:</span> Author a complete standalone function named <code style="color: #C62828;">validate_packet_size</code>. The function must expect two numeric parameters: <code style="color: #C62828;">allocated_limit</code> and <code style="color: #C62828;">actual_bytes</code>. 
+                    <br>If <code style="font-family: monospace;">actual_bytes</code> is less than or equal to <code style="font-family: monospace;">allocated_limit</code>, return the Boolean flag <code class="keyword">True</code>. Otherwise, return the Boolean flag <code class="keyword">False</code>.</p>
+                    
+                    <textarea id="editor2" class="code-editor" rows="10">
+# Complete the function design below
+def validate_packet_size(allocated_limit, actual_bytes):
+    # Complete the logical selection structure
+    </textarea>
+                    
+                    <div class="action-bar">
+                        <button onclick="checkChallenge2()" class="verify-btn">Verify Structure 2</button>
+                    </div>
+                    <div id="fb2" class="feedback-box"></div>
+                </div>
+            </div>
+        </div>
+
+        <div id="exam-anchor" class="topic-card">
+            <div class="topic-header">5. Edexcel Exam Practice Framework</div>
+            <div class="topic-body">
+                <p>This contextual mock tracking interface reviews terminology questions mapped to Unit 1 and Unit 2 evaluation outcomes.</p>
+                
+                <div class="exam-question-box">
+                    <div class="exam-badge">Exam Question</div>
+                    <p><strong>Contextual Problem Scenario:</strong> A developer creates a video rendering application. They create a block of code named <code style="font-family: monospace;">apply_gamma_filter()</code> that updates pixel values inside an image list array and displays the result directly on the viewport screen without passing any values back to the core operational line.</p>
+                    
+                    <p><span class="inline-instruction">Instruction:</span> State whether this subroutine layout configuration is classified as a <strong>Function</strong> or a <strong>Procedure</strong>. Justify your answer based on structural data flows.</p>
+                    
+                    <div style="margin-top: 15px;">
+                        <textarea id="examAnswer1" class="text-input-accent" rows="4" placeholder="Type your answer here..."></textarea>
+                    </div>
+                    
+                    <div class="action-bar">
+                        <button onclick="checkExamAnswer()" class="verify-btn" style="background: #C62828;">Submit for Evaluation</button>
+                    </div>
+                    <div id="examFeedback" class="feedback-box"></div>
+                </div>
+            </div>
+        </div>
+
+        <div id="reading-anchor" class="topic-card">
+            <div class="topic-header">6. Further Reading &amp; Verification Resources</div>
+            <div class="topic-body">
+                <p><span class="inline-instruction">Instruction:</span> Review the structural layout definitions on these external academic portals to solidify your comprehension:</p>
+                <ul>
+                    <li><a href="https://www.w3schools.com/python/python_functions.asp" target="_blank" class="external-link">W3Schools Python Subroutines &amp; Functional Definitions</a></li>
+                    <li><a href="https://docs.python.org/3/tutorial/controlflow.html#defining-functions" target="_blank" class="external-link">Official Python 3 Documentation on Defining Functions</a></li>
+                </ul>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<script>
+    // Universal Feedback Constructor
+    function renderFeedbackPanel(elementId, isPassing, boldHeader, explanationText) {
+        var box = document.getElementById(elementId);
+        box.style.display = "block";
+        if (isPassing) {
+            box.style.background = "#e0f2f1";
+            box.style.border = "2px solid #00796B";
+            box.style.color = "#004D40";
+            box.innerHTML = "<strong>" + boldHeader + "</strong><br>" + explanationText;
+        } else {
+            box.style.background = "#ffebee";
+            box.style.border = "2px solid #C62828";
+            box.style.color = "#B71C1C";
+            box.innerHTML = "<strong>" + boldHeader + "</strong><br>" + explanationText;
+        }
+    }
+
+    // Challenge 1 Logic Check
+    function checkChallenge1() {
+        var codeInput = document.getElementById('editor1').value;
+        
+        // Robust string check ignoring excessive whitespace variations
+        var cleanCode = codeInput.replace(/\s+/g, ' ');
+        
+        var checksDef = cleanCode.includes("def display_welcome_banner ( user_name ) :") || cleanCode.includes("def display_welcome_banner(user_name):");
+        var checksPrint = cleanCode.includes('print("System Online: Welcome back, " + user_name)') || 
+                            cleanCode.includes("print('System Online: Welcome back, ' + user_name)") ||
+                            cleanCode.includes('print(f"System Online: Welcome back, {user_name}")') ||
+                            cleanCode.includes("print(f'System Online: Welcome back, {user_name}')");
+
+        if (checksDef && checksPrint) {
+            renderFeedbackPanel('fb1', true, "🎯 Verification Successful!", "Brilliant architectural definition. Your structural model isolates variables using local naming conventions while formatting the specified output.");
+        } else {
+            renderFeedbackPanel('fb1', false, "⚠️ Structural Definition Error", "Please verify your syntax layout. Ensure the parameter is named exactly <code>user_name</code>, the def declaration ends with a colon, and the printed text exactly matches <code>\"System Online: Welcome back, \"</code>.");
+        }
+    }
+
+    // Challenge 2 Logic Check
+    function checkChallenge2() {
+        var codeInput = document.getElementById('editor2').value;
+        var cleanCode = codeInput.replace(/\s+/g, ' ');
+
+        var hasDef = cleanCode.includes("def validate_packet_size");
+        var hasParams = cleanCode.includes("allocated_limit") && cleanCode.includes("actual_bytes");
+        var hasReturnTrue = cleanCode.includes("return True");
+        var hasReturnFalse = cleanCode.includes("return False");
+        var hasIf = cleanCode.includes("if");
+
+        if (hasDef && hasParams && hasReturnTrue && hasReturnFalse && hasIf) {
+            renderFeedbackPanel('fb2', true, "🎯 Validation Complete!", "Outstanding execution flow. The code layout applies appropriate branching components to systematically direct Boolean values back to the main thread block context.");
+        } else {
+            renderFeedbackPanel('fb2', false, "❌ Architectural Check Failed", "Double check that your function utilizes <code>if</code> statements comparing the data, and returns <code>True</code> and <code>False</code> with proper capitalisation. Ensure your arguments configuration structure handles both inputs.");
+        }
+    }
+
+    // Mock Exam Verification Engine
+    function checkExamAnswer() {
+        var textInput = document.getElementById('examAnswer1').value.toLowerCase();
+        
+        var containsProcedure = textInput.includes("procedure");
+        var containsNoReturn = textInput.includes("no return") || textInput.includes("does not return") || textInput.includes("doesn't return") || textInput.includes("without passing");
+
+        if (containsProcedure && containsNoReturn) {
+            renderFeedbackPanel('examFeedback', true, "🎯 Assessment Criteria Satisfied (2/2 Marks)", "Spot on. Your evaluation cleanly matches the Edexcel specification schema: because the block outputs visual metrics directly onto a tracking workspace instead of resolving into a returned code variable assignment, it is classified strictly as a Procedure.");
+        } else if (containsProcedure) {
+            renderFeedbackPanel('examFeedback', false, "⚠️ Partial Specification Analysis (1/2 Marks)", "You correctly identified the code block structure as a <strong>Procedure</strong>. However, your response requires a clearer structural justification. Mention that it does not use a <code>return</code> value statement.");
+        } else {
+            renderFeedbackPanel('examFeedback', false, "❌ Incorrect Classification (0/2 Marks)", "Review the specification parameters. Because this subroutine operates directly without using a <code>return</code> keyword statement to route data back to its caller location, it is a <strong>Procedure</strong>, not a function.");
+        }
+    }
+</script>
+
+</body>
+</html>
